@@ -1,12 +1,13 @@
 from extract import Invoice, PackingList, extract_data
 from read_pdf import read_pdf
 
+def normalize_name(name):
+    return name.lower().replace(".", "").replace(",", "").strip()
 
 def check_documents(invoice, packing_list):
     errors = []
 
-    if invoice["buyer"] != packing_list["buyer"]:
-        errors.append("Buyer name does not match")
+    if normalize_name(invoice["buyer"]) != normalize_name(packing_list["buyer"]):        errors.append("Buyer name does not match")
 
     if invoice["quantity"] != packing_list["quantity"]:
         errors.append(f"Quantity mismatch: invoice {invoice['quantity']}, packing list {packing_list['quantity']}")
