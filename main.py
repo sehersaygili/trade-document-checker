@@ -1,5 +1,5 @@
-invoice = {"buyer": "ABC Ltd", "quantity": 500, "unit_price": 25, "total": 13000}
-packing_list = {"buyer": "ABC Ltd", "quantity": 450}
+from extract import Invoice, PackingList, extract_data
+from read_pdf import read_pdf
 
 
 def check_documents(invoice, packing_list):
@@ -18,10 +18,14 @@ def check_documents(invoice, packing_list):
     return errors
 
 
-results = check_documents(invoice, packing_list)
+if __name__ == "__main__":
+    invoice = extract_data(read_pdf("invoice.pdf"), Invoice)
+    packing_list = extract_data(read_pdf("packing_list.pdf"), PackingList)
 
-if results:
-    for error in results:
-        print("ERROR:", error)
-else:
-    print("Documents match")
+    results = check_documents(invoice, packing_list)
+
+    if results:
+        for error in results:
+            print("ERROR:", error)
+    else:
+        print("Documents match")

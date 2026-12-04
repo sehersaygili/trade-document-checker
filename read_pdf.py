@@ -7,6 +7,5 @@ def read_pdf(filename):
     return "\n".join(pages)
 
 
-print(read_pdf("invoice.pdf"))
-print("---")
-print(read_pdf("packing_list.pdf"))
+if __name__ == "__main__":
+    print(read_pdf("invoice.pdf"))
