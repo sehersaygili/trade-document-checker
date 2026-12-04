@@ -23,7 +23,7 @@ Add `GEMINI_API_KEY=your_key` to a `.env` file first.
 ## Limitations
 - One product per document
 - Text-based PDFs only (no OCR)
-- Buyer names must match exactly
+- Name matching ignores only case, dots and commas
 - Tested only with sample documents
 - AI extraction can be wrong, so results need human review
 

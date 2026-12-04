@@ -7,7 +7,8 @@ def normalize_name(name):
 def check_documents(invoice, packing_list):
     errors = []
 
-    if normalize_name(invoice["buyer"]) != normalize_name(packing_list["buyer"]):        errors.append("Buyer name does not match")
+    if normalize_name(invoice["buyer"]) != normalize_name(packing_list["buyer"]):        
+        errors.append("Buyer name does not match")
 
     if invoice["quantity"] != packing_list["quantity"]:
         errors.append(f"Quantity mismatch: invoice {invoice['quantity']}, packing list {packing_list['quantity']}")
